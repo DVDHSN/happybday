@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Dad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            line-height: 1.2;
+        }
+
+        /* Animated Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 12rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            margin-bottom: 2rem;
+            animation: glitchText 3s infinite;
+            text-shadow: 3px 3px 0 #fff, 6px 6px 0 transparent;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            user-select: none;
+        }
+
+        .hero h1:hover {
+            transform: scale(1.05) rotate(-1deg);
+            text-shadow: 5px 5px 0 #fff, 10px 10px 0 rgba(255,255,255,0.5);
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .hero h1 span:hover {
+            transform: translateY(-10px) rotate(5deg);
+            color: #000;
+            background: #fff;
+            padding: 0 10px;
+        }
+
+        @keyframes glitchText {
+            0%, 90%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-weight: 100;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: slideUp 2s ease 1s forwards;
+            position: relative;
+        }
+
+        .hero-subtitle::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transition: width 0.5s ease;
+        }
+
+        .hero-subtitle:hover::after {
+            width: 100%;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+        }
+
+        /* Interactive Cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1000;
+            transition: all 0.1s ease;
+            mix-blend-mode: difference;
+            opacity: 0;
+        }
+
+        .hero:hover .custom-cursor {
+            opacity: 1;
+        }
+
+        .custom-cursor.expanded {
+            width: 60px;
+            height: 60px;
+            border-width: 1px;
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-box {
+            position: absolute;
+            border: 2px solid #fff;
+            animation: float 6s ease-in-out infinite;
+            transition: all 0.3s ease;
+        }
+
+        .floating-box.interactive {
+            pointer-events: all;
+            cursor: pointer;
+        }
+
+        .floating-box:hover {
+            background: #fff;
+            transform: scale(1.2) rotate(45deg) !important;
+            animation-play-state: paused;
+        }
+
+        .floating-box:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-box:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .floating-box:nth-child(3) {
+            width: 80px;
+            height: 20px;
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .floating-box:nth-child(4) {
+            width: 50px;
+            height: 50px;
+            top: 15%;
+            right: 25%;
+            animation-delay: 1s;
+        }
+
+        .floating-box:nth-child(5) {
+            width: 30px;
+            height: 70px;
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        .floating-box:nth-child(6) {
+            width: 90px;
+            height: 30px;
+            top: 70%;
+            left: 35%;
+            animation-delay: 5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Particle System */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            pointer-events: none;
+            opacity: 0;
+            animation: particleFade 3s linear infinite;
+        }
+
+        @keyframes particleFade {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Interactive Birthday Message */
+        .birthday-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .birthday-message.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .message-content {
+            text-align: center;
+            font-size: 2rem;
+            animation: messageGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes messageGlow {
+            from { text-shadow: 0 0 20px #fff; }
+            to { text-shadow: 0 0 40px #fff, 0 0 60px #fff; }
+        }
+
+        /* Click Counter */
+        .click-counter {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 1.2rem;
+            font-weight: 900;
+            opacity: 0.7;
+            z-index: 5;
+        }
+
+        /* Shake Animation */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        /* Content Sections */
+        .section {
+            padding: 8rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #fff;
+            animation: expandLine 2s ease forwards;
+        }
+
+        @keyframes expandLine {
+            from { width: 0; }
+            to { width: 100px; }
+        }
+
+        /* Photo Gallery */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .photo-item {
+            position: relative;
+            aspect-ratio: 1;
+            border: 3px solid #fff;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .photo-item:hover {
+            transform: rotate(-2deg) scale(1.05);
+            box-shadow: 10px 10px 0 #fff;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #333, #666);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Message Section */
+        .message-box {
+            background: #fff;
+            color: #000;
+            padding: 4rem;
+            margin: 4rem 0;
+            border: 4px solid #000;
+            position: relative;
+            transform: rotate(-1deg);
+            box-shadow: 8px 8px 0 #000;
+        }
+
+        .message-box::before {
+            content: '"';
+            font-size: 8rem;
+            position: absolute;
+            top: -2rem;
+            left: 2rem;
+            line-height: 1;
+            opacity: 0.3;
+        }
+
+        .message-text {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 3rem 2rem;
+            border: 3px solid #fff;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: #fff;
+            color: #000;
+            transform: translateY(-10px);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            display: block;
+            margin-bottom: 1rem;
+            animation: countUp 2s ease forwards;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Wish Modal */
+        .wish-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .wish-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .wish-content {
+            background: #fff;
+            color: #000;
+            padding: 4rem 3rem;
+            border: 6px solid #000;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            transform: scale(0.8) rotate(-5deg);
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            text-align: center;
+        }
+
+        .wish-modal.active .wish-content {
+            transform: scale(1) rotate(0deg);
+        }
+
+        .wish-title {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: wishGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes wishGlow {
+            from { text-shadow: 0 0 20px rgba(0,0,0,0.5); }
+            to { text-shadow: 0 0 30px rgba(0,0,0,0.8); }
+        }
+
+        .wish-message {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        .wish-candles {
+            font-size: 4rem;
+            margin: 2rem 0;
+            animation: candleFlicker 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes candleFlicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        .wish-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 40px;
+            height: 40px;
+            background: #000;
+            color: #fff;
+            border: none;
+            font-size: 1.5rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .wish-close:hover {
+            background: #fff;
+            color: #000;
+            border: 2px solid #000;
+            transform: rotate(90deg);
+        }
+
+        .wish-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .wish-btn {
+            padding: 1.5rem 3rem;
+            background: #000;
+            color: #fff;
+            border: 3px solid #000;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .wish-btn:hover {
+            background: #fff;
+            color: #000;
+            border-color: #000;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 0 #000;
+        }
+
+        .wish-btn.wish-made {
+            background: #fff;
+            color: #000;
+            animation: wishPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes wishPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 4px solid #fff;
+            margin-top: 4rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: 4px solid #000;
+            transition: all 0.3s ease;
+            margin-top: 2rem;
+        }
+
+        .cta-button:hover {
+            background: #000;
+            color: #fff;
+            border-color: #fff;
+            transform: translate(-4px, -4px);
+            box-shadow: 4px 4px 0 #fff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline::before {
+                display: none;
+            }
+            
+            .quotes-game {
+                margin: 2rem 0;
+            }
+            
+            .quote-display {
+                padding: 2rem 1.5rem;
+                min-height: 150px;
+                transform: none;
+                margin-bottom: 2rem;
+            }
+            
+            .quote-text {
+                font-size: 1.3rem;
+            }
+            
+            .quote-controls {
+                gap: 1rem;
+            }
+            
+            .quote-btn {
+                padding: 1rem 2rem;
+                font-size: 0.9rem;
+            }
+            
+            .game-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .message-box {
+                padding: 2rem;
+                transform: none;
+            }
+        }
+
+        /* Scroll Animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="custom-cursor" id="cursor"></div>
+        <div class="click-counter">Clicks: <span id="clickCount">0</span></div>
+        
+        <div class="floating-elements">
+            <div class="floating-box interactive"></div>
+            <div class="floating-box interactive"></div>
+            <div class="floating-box interactive"></div>
+            <div class="floating-box interactive"></div>
+            <div class="floating-box interactive"></div>
+            <div class="floating-box interactive"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 id="heroTitle">
+                <span>H</span><span>A</span><span>P</span><span>P</span><span>Y</span><br>
+                <span>B</span><span>I</span><span>R</span><span>T</span><span>H</span><span>D</span><span>A</span><span>Y</span><br>
+                <span>D</span><span>A</span><span>D</span>
+            </h1>
+            <p class="hero-subtitle" id="subtitle">Celebrating an extraordinary life</p>
+        </div>
+        
+        <div class="birthday-message" id="birthdayMessage">
+            <div class="message-content">
+                <h2>🎉 SURPRISE! 🎉</h2>
+                <p>You found the secret birthday message!</p>
+                <p>Keep exploring... there's more!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery -->
+    <section class="section animate-on-scroll">
+        <h2 class="section-title">Memories</h2>
+        <div class="photo-grid">
+            <div class="photo-item">
+                <img src="Img1.jpeg" alt="Image 1" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="photo-item">
+                <img src="Img2.jpeg" alt="Image 1" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="photo-item">
+                <img src="Img3.jpeg" alt="Image 1" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="photo-item">
+                <img src="Img4.jpeg" alt="Image 1" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="section animate-on-scroll">
+        <div class="message-box">
+            <p class="message-text">
+                Dad, you've been our rock, our guide, and our inspiration. Your wisdom, strength, and love have shaped who we are today. Thank you for all the sacrifices, all the lessons, and all the unconditional love. Here's to another year of adventures, laughter, and making memories together.
+            </p>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="section animate-on-scroll">
+        <h2 class="section-title">By The Numbers</h2>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-number">53</span>
+                <span class="stat-label">Years of Wisdom</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">3</span>
+                <span class="stat-label">Amazing Kids</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">22</span>
+                <span class="stat-label">Years of Marriage</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">∞</span>
+                <span class="stat-label">Love & Support</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="footer animate-on-scroll">
+        <h2 class="section-title">With All Our Love</h2>
+        <p style="font-size: 1.5rem; margin-bottom: 2rem;">
+            From your family who loves you more than words can express
+        </p>
+        <button class="cta-button" id="makeWishBtn">Make A Wish</button>
+    </section>
+
+    <!-- Wish Modal -->
+    <div class="wish-modal" id="wishModal">
+        <div class="wish-content">
+            <button class="wish-close" id="closeWish">×</button>
+            <h2 class="wish-title">🎂 Make a Wish! 🎂</h2>
+            <div class="wish-candles">🕯️🕯️🕯️</div>
+            <p class="wish-message">
+                Close your eyes, think of something wonderful, and blow out the candles!<br>
+                <small>(Click "Blow Candles" when you're ready)</small>
+            </p>
+            <div class="wish-buttons">
+                <button class="wish-btn" id="blowCandles">Blow Candles</button>
+                <button class="wish-btn" id="anotherWish">Make Another Wish</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        let particles = [];
+        
+        // Custom cursor - only show in hero section
+        const cursor = document.getElementById('cursor');
+        const hero = document.getElementById('hero');
+        
+        hero.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+            cursor.style.opacity = '1';
+        });
+
+        hero.addEventListener('mouseleave', () => {
+            cursor.style.opacity = '0';
+        });
+
+        hero.addEventListener('mouseenter', () => {
+            cursor.style.opacity = '1';
+        });
+
+        // Interactive title letters
+        const titleSpans = document.querySelectorAll('#heroTitle span');
+        titleSpans.forEach((span, index) => {
+            span.addEventListener('mouseenter', () => {
+                cursor.classList.add('expanded');
+                span.style.transform = `translateY(-10px) rotate(${Math.random() * 20 - 10}deg)`;
+                span.style.color = '#000';
+                span.style.background = '#fff';
+                span.style.padding = '0 10px';
+                
+                // Create particle explosion
+                createParticleExplosion(span);
+            });
+            
+            span.addEventListener('mouseleave', () => {
+                cursor.classList.remove('expanded');
+                setTimeout(() => {
+                    span.style.transform = '';
+                    span.style.color = '';
+                    span.style.background = '';
+                    span.style.padding = '';
+                }, 200);
+            });
+        });
+
+        // Interactive floating boxes
+        const floatingBoxes = document.querySelectorAll('.floating-box.interactive');
+        floatingBoxes.forEach((box, index) => {
+            box.addEventListener('click', (e) => {
+                clickCount++;
+                document.getElementById('clickCount').textContent = clickCount;
+                
+                // Box click effect
+                box.style.background = '#fff';
+                box.style.transform = `scale(1.5) rotate(${Math.random() * 360}deg)`;
+                
+                // Create particle burst
+                createParticleBurst(e.clientX, e.clientY);
+                
+                // Show special message after 10 clicks
+                if (clickCount === 10) {
+                    document.getElementById('birthdayMessage').classList.add('active');
+                    setTimeout(() => {
+                        document.getElementById('birthdayMessage').classList.remove('active');
+                    }, 3000);
+                }
+                
+                // Reset box after animation
+                setTimeout(() => {
+                    box.style.background = '';
+                    box.style.transform = '';
+                }, 300);
+            });
+            
+            box.addEventListener('mouseenter', () => {
+                cursor.classList.add('expanded');
+                box.style.borderColor = '#fff';
+                box.style.boxShadow = '0 0 20px rgba(255,255,255,0.5)';
+            });
+            
+            box.addEventListener('mouseleave', () => {
+                cursor.classList.remove('expanded');
+                box.style.borderColor = '#fff';
+                box.style.boxShadow = '';
+            });
+        });
+
+        // Subtitle interaction
+        const subtitle = document.getElementById('subtitle');
+        subtitle.addEventListener('click', () => {
+            subtitle.style.transform = 'scale(1.1)';
+            subtitle.innerHTML = subtitle.innerHTML === 'Celebrating an extraordinary life' 
+                ? 'Click around and explore! 🎈'
+                : 'Celebrating an extraordinary life';
+            
+            setTimeout(() => {
+                subtitle.style.transform = '';
+            }, 300);
+        });
+
+        // Create particle explosion
+        function createParticleExplosion(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 8; i++) {
+                createParticle(centerX, centerY, Math.random() * 360);
+            }
+        }
+
+        // Create particle burst
+        function createParticleBurst(x, y) {
+            for (let i = 0; i < 12; i++) {
+                createParticle(x, y, Math.random() * 360);
+            }
+        }
+
+        // Create individual particle
+        function createParticle(x, y, angle) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            
+            document.body.appendChild(particle);
+            
+            const velocity = 3 + Math.random() * 3;
+            const life = 60;
+            let age = 0;
+            
+            const animate = () => {
+                age++;
+                const progress = age / life;
+                
+                particle.style.left = x + Math.cos(angle) * velocity * age + 'px';
+                particle.style.top = y + Math.sin(angle) * velocity * age + 'px';
+                particle.style.opacity = 1 - progress;
+                particle.style.transform = `scale(${1 - progress * 0.5})`;
+                
+                if (age < life) {
+                    requestAnimationFrame(animate);
+                } else {
+                    particle.remove();
+                }
+            };
+            
+            requestAnimationFrame(animate);
+        }
+
+        // Wish Modal Functionality
+        const wishModal = document.getElementById('wishModal');
+        const makeWishBtn = document.getElementById('makeWishBtn');
+        const closeWish = document.getElementById('closeWish');
+        const blowCandles = document.getElementById('blowCandles');
+        const anotherWish = document.getElementById('anotherWish');
+        let wishMade = false;
+
+        makeWishBtn.addEventListener('click', () => {
+            wishModal.classList.add('active');
+            createFireworks();
+        });
+
+        closeWish.addEventListener('click', () => {
+            wishModal.classList.remove('active');
+        });
+
+        wishModal.addEventListener('click', (e) => {
+            if (e.target === wishModal) {
+                wishModal.classList.remove('active');
+            }
+        });
+
+        blowCandles.addEventListener('click', () => {
+            if (!wishMade) {
+                // Candles blow out animation
+                const candles = document.querySelector('.wish-candles');
+                candles.innerHTML = '💨💨💨';
+                candles.style.animation = 'candleBlowOut 2s ease-out forwards';
+                
+                // Update message
+                document.querySelector('.wish-message').innerHTML = 
+                    '🌟 <strong>Your wish has been made!</strong> 🌟<br>May all your dreams come true, Dad!';
+                
+                // Update button
+                blowCandles.textContent = '✨ WISH MADE! ✨';
+                blowCandles.classList.add('wish-made');
+                
+                // Create extra fireworks
+                setTimeout(() => createFireworks(), 500);
+                setTimeout(() => createFireworks(), 1000);
+                setTimeout(() => createFireworks(), 1500);
+                
+                wishMade = true;
+                
+                // Auto close after celebration
+                setTimeout(() => {
+                    wishModal.classList.remove('active');
+                    // Reset for next time
+                    setTimeout(() => {
+                        resetWishModal();
+                    }, 500);
+                }, 3000);
+            }
+        });
+
+        anotherWish.addEventListener('click', () => {
+            resetWishModal();
+        });
+
+        function resetWishModal() {
+            const candles = document.querySelector('.wish-candles');
+            candles.innerHTML = '🕯️🕯️🕯️';
+            candles.style.animation = 'candleFlicker 1s ease-in-out infinite alternate';
+            
+            document.querySelector('.wish-message').innerHTML = 
+                'Close your eyes, think of something wonderful, and blow out the candles!<br><small>(Click "Blow Candles" when you\'re ready)</small>';
+            
+            blowCandles.textContent = 'Blow Candles';
+            blowCandles.classList.remove('wish-made');
+            
+            wishMade = false;
+        }
+
+        // Add candle blow out animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes candleBlowOut {
+                0% { transform: scale(1) rotate(0deg); opacity: 1; }
+                50% { transform: scale(1.2) rotate(10deg); opacity: 0.8; }
+                100% { transform: scale(0.8) rotate(-5deg); opacity: 0.6; }
+            }
+        `;
+        document.head.appendChild(style);
+        document.addEventListener('keydown', (e) => {
+            const heroTitle = document.getElementById('heroTitle');
+            
+            switch(e.key) {
+                case ' ': // Spacebar
+                    e.preventDefault();
+                    heroTitle.classList.add('shake');
+                    setTimeout(() => heroTitle.classList.remove('shake'), 500);
+                    break;
+                case 'Enter':
+                    createFireworks();
+                    break;
+                case 'r':
+                case 'R':
+                    // Reset everything
+                    clickCount = 0;
+                    document.getElementById('clickCount').textContent = '0';
+                    break;
+            }
+        });
+
+        // Create fireworks effect
+        function createFireworks() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createParticleBurst(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight * 0.7
+                    );
+                }, Math.random() * 1000);
+            }
+        }
+
+        // Mouse leave hero area
+        document.addEventListener('mousemove', (e) => {
+            // Show normal cursor when outside hero
+            if (!hero.contains(e.target)) {
+                cursor.style.opacity = '0';
+            }
+        });
+
+        // Double click hero for surprise
+        let lastClickTime = 0;
+        hero.addEventListener('click', (e) => {
+            const currentTime = Date.now();
+            if (currentTime - lastClickTime < 300) {
+                // Double click detected
+                createFireworks();
+                document.getElementById('subtitle').innerHTML = '✨ WOW! Double click magic! ✨';
+                setTimeout(() => {
+                    document.getElementById('subtitle').innerHTML = 'Celebrating an extraordinary life';
+                }, 2000);
+            }
+            lastClickTime = currentTime;
+        });
+
+        // Scroll animations
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight * 0.8) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        // Initial check
+        animateOnScroll();
+        
+        // Check on scroll
+        window.addEventListener('scroll', animateOnScroll);
+
+        // Add click interaction to photos
+        document.querySelectorAll('.photo-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.style.transform = this.style.transform === 'rotate(0deg) scale(1.1)' 
+                    ? 'rotate(-2deg) scale(1.05)' 
+                    : 'rotate(0deg) scale(1.1)';
+            });
+        });
+
+        // Add hover effect to floating boxes
+        document.querySelectorAll('.floating-box').forEach((box, index) => {
+            box.addEventListener('mouseenter', function() {
+                this.style.animationDuration = '2s';
+            });
+            
+            box.addEventListener('mouseleave', function() {
+                this.style.animationDuration = '6s';
+            });
+        });
+
+        // Dynamic text glitch effect on hero title
+        const heroTitle = document.querySelector('.hero h1');
+        setInterval(() => {
+            heroTitle.style.animationDuration = Math.random() * 2 + 2 + 's';
+        }, 5000);
+
+        // CTA Button interaction
+        document.querySelector('.cta-button').addEventListener('click', function(e) {
+            e.preventDefault();
+            this.innerHTML = '🎉 WISH MADE! 🎉';
+            setTimeout(() => {
+                this.innerHTML = 'MAKE A WISH';
+            }, 3000);
+        });
+
+        // Show instructions after a delay
+        setTimeout(() => {
+            if (clickCount === 0) {
+                document.getElementById('subtitle').innerHTML = '💡 Hover letters, click boxes, try double-clicking!';
+                setTimeout(() => {
+                    document.getElementById('subtitle').innerHTML = 'Celebrating an extraordinary life';
+                }, 4000);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
